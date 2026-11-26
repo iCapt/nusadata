@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kesehatan — NusaData · Statistik Indonesia</title>
+<meta name="description" content="Umur harapan hidup Indonesia 2019–2024 menurut Bank Dunia: turun ke 67,45 tahun (2021, pandemi) lalu pulih ke 71,29 tahun (2024). Kematian bayi turun ke 15,2 per 1.000 kelahiran.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e4f4a'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia,serif' fill='%23f7f3ea' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/main.css">
+<script type="module" src="js/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a class="name" href="index.html">NusaData</a>
+    <span class="tag">Statistik Indonesia · 2019–2024</span>
+  </div>
+  <nav class="nav" aria-label="Bagian">
+    <a href="index.html">Beranda</a>
+    <a href="penduduk.html">Penduduk</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="harga.html">Harga</a>
+    <a href="kerja.html">Pekerjaan</a>
+    <a href="dagang.html">Perdagangan</a>
+    <a href="pendidikan.html">Pendidikan</a>
+    <a href="kesehatan.html">Kesehatan</a>
+    <a href="energi.html">Energi</a>
+    <a href="sumber.html">Sumber</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">Kesehatan · Health</p>
+  <h1>Kesehatan penduduk</h1>
+  <p class="lead">Pandemi COVID-19 memangkas umur harapan hidup hampir tiga tahun —
+  dari 70,35 tahun (2019) ke 67,45 tahun (2021) — sebelum pulih ke 71,29 tahun pada
+  2024. Kematian bayi turun terus, dari 18,5 menjadi 15,2 per 1.000 kelahiran hidup.</p>
+
+  <div class="stats" data-stats="lifeExpectancy,infantMortality,underFiveMortality"></div>
+
+  <div class="years" data-years></div>
+  <p class="year-read" data-year-read="lifeExpectancy,infantMortality,underFiveMortality"></p>
+
+  <section class="panel">
+    <h3>Umur harapan hidup saat lahir (tahun), 2019–2024</h3>
+    <div class="chart" data-chart="line:lifeExpectancy"></div>
+    <p class="src">Sumber: Bank Dunia, World Development Indicators.</p>
+  </section>
+
+  <section class="panel">
+    <h3>Kematian bayi (per 1.000 kelahiran hidup), 2019–2024</h3>
+    <div class="chart" data-chart="bar:infantMortality"></div>
+    <p class="src">Sumber: Bank Dunia, World Development Indicators.</p>
+  </section>
+
+  <section class="panel">
+    <h3>Tabel tahunan</h3>
+    <div class="tablewrap" data-table="lifeExpectancy,infantMortality,underFiveMortality"></div>
+    <p class="src">Sumber: Bank Dunia, World Development Indicators. Klik tombol tahun di atas untuk menyorot satu tahun.</p>
+  </section>
+
+  <div class="note"><strong>Catatan:</strong> angka umur harapan hidup di sini adalah
+  seri Bank Dunia (WDI). BPS menghitung seri sendiri dengan metode berbeda — 73,93 tahun
+  pada 2023 — karena memakai data Sensus Penduduk 2020. Angka kematian ibu 2023 tercatat
+  140 per 100.000 kelahiran hidup (Bank Dunia, WDI).</div>
+
+  <footer>
+    NusaData — statistik Indonesia 2019–2024 · Sumber: Bank Dunia ·
+    <a href="sumber.html">Daftar sumber lengkap</a> ·
+    <a href="index.html">Kembali ke beranda</a>
+  </footer>
+</main>
+</body>
+</html>

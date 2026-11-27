@@ -2,8 +2,8 @@
 // tables. Every figure comes from data.js; the HTML pages only name which
 // series they show, so a figure is written once and shown everywhere.
 
-import { YEARS, SERIES, SECTIONS, FACTS, fmt, fmtInt } from "./data.js";
-import { lineChart, barChart, balanceChart } from "./charts.js";
+import { YEARS, SERIES, SECTIONS, FACTS, PROVINCES, fmt, fmtInt } from "./data.js";
+import { lineChart, barChart, balanceChart, hbars } from "./charts.js";
 
 let selectedYear = 2024;
 
@@ -51,6 +51,27 @@ function renderSections() {
       const latest = YEARS.filter((y) => first.values[y] !== null).pop();
       return `<a class="card" href="${sec.file}"><div class="n">${esc(sec.title)}</div><div class="d">${esc(sec.blurb)}</div><div class="f">${esc(first.label)} ${latest}: ${fmt(first.values[latest])} ${esc(first.unit)}</div></a>`;
     }).join("");
+  }
+}
+
+// ---- provincial bars + table (one source: PROVINCES in data.js) ----
+function renderProvinces() {
+  for (const el of document.querySelectorAll("[data-hbars]")) {
+    const key = el.dataset.hbars;
+    const items = [...PROVINCES].sort((a, b) => b[key] - a[key]).map((p) => ({ label: p.name, value: p[key] }));
+    if (key === "poverty") {
+      el.innerHTML = hbars(items, (v) => fmt(v) + "%", "#b3372a");
+    } else {
+      el.innerHTML = hbars(items, (v) => fmt(v) + " jt", "#0e4f4a");
+    }
+  }
+  for (const el of document.querySelectorAll("[data-province-table]")) {
+    let html = `<table class="data"><thead><tr><th>Provinsi</th><th>Penduduk 2024 (juta)</th><th>Kemiskinan Mar 2024 (%)</th></tr></thead><tbody>`;
+    for (const p of [...PROVINCES].sort((a, b) => b.poverty - a.poverty)) {
+      html += `<tr><td>${esc(p.name)}</td><td>${fmt(p.pop, 1)}</td><td>${fmt(p.poverty)}</td></tr>`;
+    }
+    html += `</tbody></table>`;
+    el.innerHTML = html;
   }
 }
 
@@ -124,6 +145,7 @@ function renderAll() {
   renderStats();
   renderSections();
   renderCharts();
+  renderProvinces();
   renderTables();
   renderYears();
   renderFacts();

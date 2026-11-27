@@ -111,7 +111,70 @@ export const SERIES = {
     source: "Kementerian ESDM",
     values: { 2019: null, 2020: null, 2021: null, 2022: 12.3, 2023: 13.29, 2024: 14.68 },
   },
+  apbnRevenue: {
+    label: "Pendapatan negara",
+    unit: "Rp triliun",
+    source: "Kementerian Keuangan, realisasi APBN",
+    values: { 2019: 1960.6, 2020: 1647.8, 2021: 2011.3, 2022: 2626.4, 2023: 2783.9, 2024: 2842.5 },
+  },
+  apbnSpending: {
+    label: "Belanja negara",
+    unit: "Rp triliun",
+    source: "Kementerian Keuangan, realisasi APBN",
+    values: { 2019: 2309.3, 2020: 2595.5, 2021: 2786.4, 2022: 3090.8, 2023: 3121.9, 2024: 3350.3 },
+  },
+  apbnDeficit: {
+    label: "Defisit APBN",
+    unit: "Rp triliun",
+    source: "Kementerian Keuangan, realisasi APBN",
+    values: { 2019: 348.7, 2020: 947.7, 2021: 775.1, 2022: 464.3, 2023: 347.6, 2024: 507.8 },
+  },
+  deficitPct: {
+    label: "Defisit APBN terhadap PDB",
+    unit: "% dari PDB",
+    source: "Kementerian Keuangan, realisasi APBN",
+    values: { 2019: 2.2, 2020: 6.14, 2021: 4.57, 2022: 2.38, 2023: 1.65, 2024: 2.29 },
+  },
+  debtStock: {
+    label: "Utang pemerintah (posisi akhir tahun)",
+    unit: "Rp triliun",
+    source: "Kementerian Keuangan, Buku APBN dan Statistik Utang",
+    values: { 2019: 4778.6, 2020: 6074.6, 2021: 6908.9, 2022: 7733.9, 2023: 8144.7, 2024: 8801.8 },
+  },
+  debtRatio: {
+    label: "Rasio utang pemerintah terhadap PDB",
+    unit: "% dari PDB",
+    source: "Kementerian Keuangan, Buku APBN dan Statistik Utang",
+    values: { 2019: 30.2, 2020: 39.4, 2021: 40.7, 2022: 39.6, 2023: 38.7, 2024: 39.9 },
+  },
+  biRate: {
+    label: "Suku bunga acuan Bank Indonesia (akhir tahun)",
+    unit: "%",
+    source: "Bank Indonesia, suku bunga acuan (BI Rate)",
+    values: { 2019: 5.0, 2020: 3.75, 2021: 3.5, 2022: 5.5, 2023: 6.0, 2024: 6.0 },
+  },
+  urbanShare: {
+    label: "Penduduk tinggal di perkotaan",
+    unit: "% dari total penduduk",
+    source: "Bank Dunia, World Development Indicators",
+    values: { 2019: 56.6, 2020: 57.1, 2021: 57.6, 2022: 58.0, 2023: 58.4, 2024: 58.9 },
+  },
 };
+
+// Perbandingan provinsi: penduduk (proyeksi pertengahan tahun 2024, BPS)
+// dan kemiskinan (Susenas Maret 2024, BPS). Diurutkan menurut kemiskinan.
+export const PROVINCES = [
+  { name: "Papua Pegunungan", pop: 1.4, poverty: 32.97 },
+  { name: "Nusa Tenggara Timur", pop: 5.7, poverty: 19.26 },
+  { name: "Papua", pop: 1.1, poverty: 17.26 },
+  { name: "Aceh", pop: 5.6, poverty: 14.45 },
+  { name: "Jawa Tengah", pop: 37.9, poverty: 10.4 },
+  { name: "Jawa Timur", pop: 41.8, poverty: 10.09 },
+  { name: "Jawa Barat", pop: 50.4, poverty: 7.46 },
+  { name: "Kalimantan Selatan", pop: 4.3, poverty: 4.2 },
+  { name: "DKI Jakarta", pop: 10.7, poverty: 4.08 },
+  { name: "Bali", pop: 4.3, poverty: 4.0 },
+];
 
 // Headline facts that are single-year readings, not series.
 export const FACTS = {
@@ -122,6 +185,9 @@ export const FACTS = {
   expectedSchooling2023: { value: "13,15 tahun", label: "Harapan lama sekolah 2023 (BPS)" },
   renewableTarget: "Target bauran energi baru terbarukan 23% dipindah ke 2029 (RPJMN 2025–2029).",
   povertySep2024: { value: "8,57%", label: "Penduduk miskin September 2024 (BPS)" },
+  deficit2024: { value: "Rp507,8 triliun", label: "Defisit APBN 2024 — 2,29% PDB (Kemenkeu)" },
+  debt2024: { value: "39,9% PDB", label: "Rasio utang pemerintah akhir 2024 (Kemenkeu)" },
+  tax2024: { value: "Rp1.932,4 triliun", label: "Penerimaan pajak 2024 (Kemenkeu)" },
 };
 
 // Sections: the eight subject pages + home. Each lists the series it shows.
@@ -134,6 +200,8 @@ export const SECTIONS = [
   { slug: "pendidikan", file: "pendidikan.html", title: "Pendidikan", en: "Education", blurb: "Lama sekolah dan pembangunan manusia.", series: ["meanSchooling", "hdi"] },
   { slug: "kesehatan", file: "kesehatan.html", title: "Kesehatan", en: "Health", blurb: "Umur hidup dan kematian anak.", series: ["lifeExpectancy", "infantMortality", "underFiveMortality"] },
   { slug: "energi", file: "energi.html", title: "Energi", en: "Energy", blurb: "Listrik, elektrifikasi, dan energi terbarukan.", series: ["electrification", "powerPerCapita", "renewableMix"] },
+  { slug: "provinsi", file: "provinsi.html", title: "Provinsi", en: "Provinces", blurb: "Penduduk dan kemiskinan di sepuluh provinsi.", series: ["population"] },
+  { slug: "apbn", file: "apbn.html", title: "APBN & Utang", en: "Budget & Debt", blurb: "Pendapatan, belanja, defisit, dan utang negara.", series: ["apbnRevenue", "apbnDeficit", "debtRatio"] },
 ];
 
 // Format a number the Indonesian way (comma decimal, dot thousands).

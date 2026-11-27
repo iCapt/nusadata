@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NusaData — Statistik Indonesia 2019–2024</title>
-<meta name="description" content="NusaData: angka-angka Indonesia 2019–2024 — penduduk, ekonomi, harga, pekerjaan, perdagangan, pendidikan, kesehatan, dan energi, masing-masing dengan sumber dan tahun.">
+<meta name="description" content="NusaData: angka-angka Indonesia 2019–2024 — penduduk 281,6 juta, PDB US$1.396 miliar, inflasi 1,57%, pengangguran 4,91%, kemiskinan 9,03% — masing-masing dengan sumber dan tahun.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e4f4a'/%3E%3Ctext x='16' y='23' font-size='19' font-family='Georgia,serif' fill='%23f7f3ea' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/main.css">
 <script type="module" src="js/site.js"></script>
@@ -25,6 +25,8 @@
     <a href="pendidikan.html">Pendidikan</a>
     <a href="kesehatan.html">Kesehatan</a>
     <a href="energi.html">Energi</a>
+    <a href="provinsi.html">Provinsi</a>
+    <a href="apbn.html">APBN</a>
     <a href="sumber.html">Sumber</a>
   </nav>
 </header>
@@ -32,11 +34,24 @@
 <main class="wrap">
   <p class="eyebrow">Statistik nasional · Indonesia</p>
   <h1>Angka-angka Indonesia, 2019–2024</h1>
-  <p class="lead">Delapan bidang kehidupan berbangsa, diringkas dari publikasi resmi: Badan Pusat
-  Statistik (BPS), Bank Dunia, WTO, dan Kementerian ESDM. Setiap angka membawa sumber dan
-  tahunnya — tidak ada angka tanpa asal.</p>
+  <p class="lead">Sepuluh bidang kehidupan berbangsa, diringkas dari publikasi resmi —
+  BPS, Bank Dunia, WTO, Bank Indonesia, Kementerian Keuangan, dan Kementerian ESDM.
+  Setiap angka membawa sumber dan tahunnya.</p>
 
-  <div class="stats" data-stats="population,gdp,growth,inflation"></div>
+  <div class="stats five" data-stats="population,gdp,inflation,unemployment,poverty"></div>
+
+  <div class="cols2">
+    <section class="panel">
+      <h3>Pertumbuhan PDB (% per tahun)</h3>
+      <div class="chart" data-chart="bar:growth"></div>
+      <p class="src">Sumber: BPS, Berita Resmi Statistik. 2024: 5,03% — tahun kelima di sekitar 5% kecuali kontraksi pandemi 2020.</p>
+    </section>
+    <section class="panel">
+      <h3>Penduduk miskin (% dari penduduk, Maret)</h3>
+      <div class="chart" data-chart="line:poverty"></div>
+      <p class="src">Sumber: BPS, Survei Sosial Ekonomi Nasional. Turun ke 9,03% pada Maret 2024, terendah sejak 2019.</p>
+    </section>
+  </div>
 
   <h2>Jelajahi berdasarkan bidang</h2>
   <div class="cards" data-sections></div>
@@ -50,20 +65,21 @@
   </div>
   <div class="note"><strong>Yang perlu diketahui:</strong> inflasi Desember 2024 sebesar 1,57% adalah
   yang terendah dalam sejarah pencatatan BPS, setelah lima bulan deflasi Mei–September 2024.
-  Ekonomi tumbuh 5,03% — tahun kelima berturut-turut di sekitar 5%, kecuali kontraksi
-  pandemi 2020.</div>
+  Defisit APBN 2024 tercatat 2,29% dari PDB dengan rasio utang 39,9% — di bawah batas
+  60% yang ditetapkan Undang-Undang Keuangan Negara. Lihat <a href="apbn.html">APBN &amp; Utang</a>.</div>
 
   <h2>Cara membaca situs ini</h2>
   <p>Setiap halaman bidang menampilkan grafik, tabel tahunan 2019–2024, dan catatan
   penjelas. Gunakan tombol tahun untuk menyorot satu tahun di grafik dan tabel.
   Halaman <a href="sumber.html">Sumber</a> merinci penerbit setiap angka dan
-  kapan angka itu diterbitkan.</p>
+  kapan angka itu diterbitkan. Halaman <a href="provinsi.html">Provinsi</a>
+  membandingkan penduduk dan kemiskinan di sepuluh provinsi.</p>
   <p class="small">NusaData adalah situs independen yang merangkum data publik untuk
   memudahkan pencarian. Angka-angka di sini dikutip dari sumber resmi; untuk keperluan
   resmi, rujuk publikasi aslinya. Terakhir diperbarui: November 2026.</p>
 
   <footer>
-    NusaData — statistik Indonesia 2019–2024 · Sumber: BPS, Bank Dunia, WTO, Kementerian ESDM ·
+    NusaData — statistik Indonesia 2019–2024 · Sumber: BPS, Bank Dunia, WTO, Bank Indonesia, Kementerian Keuangan, Kementerian ESDM ·
     <a href="sumber.html">Daftar sumber lengkap</a>
   </footer>
 </main>

@@ -48,10 +48,14 @@ export function lineChart(series, highlightYear = null, color = "#0e4f4a") {
   }
   const line = points.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.year).toFixed(1)},${y(p.value).toFixed(1)}`).join(" ");
   svg += `<path d="${line}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
-  for (const p of points) {
+  for (const [i, p] of points.entries()) {
     const big = p.year === highlightYear;
     svg += `<circle cx="${x(p.year).toFixed(1)}" cy="${y(p.value).toFixed(1)}" r="${big ? 6 : 4}" fill="${big ? "#c75b2b" : color}" stroke="#fff" stroke-width="1.5"/>`;
-    svg += `<text x="${x(p.year).toFixed(1)}" y="${(y(p.value) - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2420">${fmt(p.value)}</text>`;
+    // Edge points: anchor the value label inward so it never collides with
+    // the y-axis tick labels (first point) or clips at the right edge (last).
+    const anchor = i === 0 ? "start" : i === points.length - 1 ? "end" : "middle";
+    const dx = i === 0 ? 8 : i === points.length - 1 ? -8 : 0;
+    svg += `<text x="${(x(p.year) + dx).toFixed(1)}" y="${(y(p.value) - 10).toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#1c2420">${fmt(p.value)}</text>`;
     svg += `<text x="${x(p.year).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5f6a66">${p.year}</text>`;
   }
   svg += "</svg>";
@@ -87,6 +91,31 @@ export function barChart(series, highlightYear = null, color = "#0e4f4a") {
     svg += `<text x="${(x(p.year) + bw / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1c2420">${fmt(p.value)}</text>`;
     svg += `<text x="${(x(p.year) + bw / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#5f6a66">${p.year}</text>`;
   }
+  svg += "</svg>";
+  return svg;
+}
+
+// Horizontal bars for one value per named item (provincial comparison).
+// items: [{ label, value }], sorted by the caller. valueLabel formats the
+// number at the end of each bar.
+export function hbars(items, valueLabel, color = "#0e4f4a") {
+  if (!items || items.length < 2) return "<p class='muted'>Data belum cukup untuk grafik.</p>";
+  const W2 = 640;
+  const ROW = 34;
+  const LABEL_W = 150;
+  const H2 = 16 + items.length * ROW + 12;
+  const max = Math.max(...items.map((i) => i.value));
+  const x0 = LABEL_W;
+  const x1 = W2 - 90;
+  const bw = (v) => Math.max(2, ((x1 - x0) * v) / max);
+  let svg = `<svg viewBox="0 0 ${W2} ${H2}" role="img" aria-label="Diagram batang per provinsi">`;
+  items.forEach((it, i) => {
+    const y = 16 + i * ROW;
+    const barY = y + 4;
+    svg += `<text x="${x0 - 10}" y="${barY + 13}" text-anchor="end" font-size="12.5" fill="#1c2420">${esc(it.label)}</text>`;
+    svg += `<rect x="${x0}" y="${barY}" width="${bw(it.value).toFixed(1)}" height="18" rx="3" fill="${color}"/>`;
+    svg += `<text x="${x0 + bw(it.value) + 8}" y="${barY + 13}" font-size="12.5" font-weight="700" fill="#1c2420">${esc(valueLabel(it.value))}</text>`;
+  });
   svg += "</svg>";
   return svg;
 }

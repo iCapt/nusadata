@@ -1,82 +1,79 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NusaData — Atlas 38 Provinsi</title>
-<link rel="icon" href="data:,">
+<title>Atlas 38 Provinsi — NusaData</title>
+<meta name="description" content="Kemiskinan 38 provinsi Indonesia, Maret 2024: grafik berperingkat dan tabel yang bisa dicari, diurutkan, dan difilter.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><a class="name" href="index.html">NusaData</a><span class="tag">Angka Indonesia, provinsi demi provinsi</span></div>
-  <nav class="nav">
-    <a href="index.html">Beranda</a>
-    <a class="active" href="atlas.html">Atlas 38 Provinsi</a>
-    <a href="bandingkan.html">Bandingkan</a>
-    <a href="ekonomi.html">Ekonomi</a>
-    <a href="sumber.html">Sumber</a>
-  </nav>
-</header>
+<header class="site"><div class="wrap">
+<div class="brand"><h1><a href="index.html">NusaData</a></h1><p class="tagline">Statistik Indonesia, 2019–2024, dari sumber primer</p></div>
+<nav class="main">
+<a href="index.html">Beranda</a>
+<a href="penduduk.html">Penduduk</a>
+<a href="ekonomi.html">Ekonomi</a>
+<a href="harga.html">Harga</a>
+<a href="kerja.html">Kerja</a>
+<a href="dagang.html">Dagang</a>
+<a href="pendidikan.html">Pendidikan</a>
+<a href="kesehatan.html">Kesehatan</a>
+<a href="energi.html">Energi</a>
+<a href="atlas.html" aria-current="page">Atlas</a>
+<a href="apbn.html">APBN</a>
+<a href="bandingkan.html">Bandingkan</a>
+<a href="sumber.html">Sumber</a>
+</nav>
+</div></header>
 <main class="wrap">
-  <p class="eyebrow">BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024</p>
-  <h1>Atlas 38 Provinsi</h1>
-  <p class="lead">Seluruh provinsi Indonesia, bukan sepuluh. Cari nama, urutkan menurut angka yang Anda pedulikan, saring menurut pulau, lalu klik satu baris untuk melihat posisinya di tingkat nasional. Semua angka dari satu rilis BPS yang sama, Maret 2024.</p>
+<h2>Atlas: kemiskinan 38 provinsi</h2>
+<p class="lead">Kemiskinan Maret 2024 menurut provinsi, dari yang tertinggi ke terendah. Papua Pegunungan 32,97% di ujung atas, Bali 4,00% di ujung bawah. Klik baris tabel untuk melihat semua angka provinsi itu.</p>
+<div class="chart-box">
+<h3>Kemiskinan menurut provinsi, Maret 2024 (diurutkan)</h3>
+<div class="chart" data-chart="bar:provinces"></div>
+<p class="src">Persen penduduk. Sumber: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024.</p>
+</div>
+<div class="controls">
+<input id="atlas-search" type="search" placeholder="Cari provinsi..." aria-label="Cari provinsi">
+<select id="atlas-island" aria-label="Filter menurut pulau">
+<option value="">Semua pulau</option>
+</select>
+<button id="atlas-csv" type="button">Unduh CSV</button>
+<span id="atlas-count">38 dari 38 provinsi</span>
+</div>
+<div class="tablewrap">
+<table id="atlas-table">
+<thead><tr>
+<th data-sort="name">Provinsi</th>
+<th data-sort="island">Pulau</th>
+<th data-sort="pop">Penduduk (juta)</th>
+<th data-sort="pov24">Kemiskinan 2024 (%)</th>
+<th data-sort="change">Perubahan 2023–2024 (pp)</th>
+</tr></thead>
+<tbody id="atlas-body"></tbody>
+</table>
+</div>
+<p class="src">Klik judul kolom untuk mengurutkan. Penduduk dalam juta jiwa (proyeksi pertengahan tahun BPS). Perubahan dalam poin persentase. Sumber: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024.</p>
+<div class="detail" id="atlas-detail" hidden></div>
+<p id="atlas-summary"></p>
 
-  <div class="controls">
-    <input type="search" id="q" placeholder="Cari provinsi, misalnya Papua atau Jawa" aria-label="Cari provinsi">
-    <label>Urutkan
-      <select id="sort">
-        <option value="pov-desc">Kemiskinan tertinggi</option>
-        <option value="pov-asc">Kemiskinan terendah</option>
-        <option value="pop-desc">Penduduk terbanyak</option>
-        <option value="name">Nama A sampai Z</option>
-        <option value="change">Penurunan terbesar</option>
-      </select>
-    </label>
-    <label>Pulau
-      <select id="island">
-        <option>Semua</option>
-        <option>Sumatera</option>
-        <option>Jawa</option>
-        <option>Bali-Nusa Tenggara</option>
-        <option>Kalimantan</option>
-        <option>Sulawesi</option>
-        <option>Maluku-Papua</option>
-      </select>
-    </label>
-    <span class="muted" id="atlas-count">38 dari 38 provinsi</span>
-  </div>
-
-  <div class="detail" id="detail" hidden>
-    <h3 id="d-name">—</h3>
-    <div class="grid">
-      <div class="cell"><div class="v" id="d-pop">—</div><div class="l">Penduduk 2024</div></div>
-      <div class="cell"><div class="v" id="d-pov">—</div><div class="l">Kemiskinan Maret 2024</div></div>
-      <div class="cell"><div class="v" id="d-poor">—</div><div class="l">Jumlah penduduk miskin</div></div>
-    </div>
-    <p class="small" id="d-diff">—</p>
-    <p class="small" id="d-line">—</p>
-    <p class="small" id="d-change">—</p>
-  </div>
-
-  <div class="tablewrap">
-    <table class="data">
-      <thead><tr>
-        <th>Provinsi</th><th>Pulau</th><th>Penduduk 2024 (juta)</th>
-        <th>Kemiskinan Mar 2024 (%)</th><th>Perubahan vs Mar 2023</th>
-        <th>Jumlah miskin (ribu)</th><th>Garis kemiskinan (Rp)</th>
-      </tr></thead>
-      <tbody id="atlas-body"></tbody>
-    </table>
-  </div>
-  <p class="src muted">Penduduk: proyeksi BPS pertengahan tahun 2024. Kemiskinan, jumlah miskin, dan garis kemiskinan: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024, Tabel 7, 8, dan 9. Enam daerah otonom baru Papua tidak punya angka Maret 2023 karena baru dimekarkan.</p>
-
-  <footer>Data yang sama dipakai di <a href="index.html">Beranda</a> dan <a href="bandingkan.html">Bandingkan</a>. Sumber dan batas data ada di <a href="sumber.html">Sumber</a>.</footer>
+<div class="chart-box">
+<h3>Kemiskinan menurut pulau, Maret 2024</h3>
+<div class="chart" data-chart="bar:islands"></div>
+<p class="src">Persen penduduk. Sumber: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024.</p>
+</div>
+<div class="chart-box">
+<h3>Peta ubin 38 provinsi, Maret 2024</h3>
+<p>Setiap ubin adalah satu provinsi, diwarnai menurut tingkat kemiskinan (hijau tua = rendah, merah = tinggi). Klik ubin untuk melihat semua angka provinsi itu.</p>
+<div id="tilemap" class="tilemap"></div>
+<p class="src">Ubin dikelompokkan per pulau. Persen penduduk miskin. Sumber: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024.</p>
+</div>
+<p><a href="bandingkan.html">Bandingkan dua provinsi</a> atau kembali ke <a href="index.html">Beranda</a>.</p>
 </main>
-<script type="module">
-import { initAtlas } from "./js/app.js";
-initAtlas();
-</script>
+<footer class="site"><div class="wrap">
+<p>NusaData: statistik Indonesia 2019–2024 dari sumber primer (BPS, Bank Dunia, Kementerian Keuangan, Bank Indonesia, Kementerian ESDM, PLN). Angka ditampilkan apa adanya dari sumbernya; tahun dan sumber tercantum di tiap grafik dan tabel.</p>
+</div></footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

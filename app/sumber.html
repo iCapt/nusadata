@@ -1,53 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NusaData — Sumber dan Kejujuran</title>
-<link rel="icon" href="data:,">
+<title>Sumber — NusaData</title>
+<meta name="description" content="Pencari angka NusaData: tiap angka beserta nilai, periode, dan sumbernya, plus catatan metode.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><a class="name" href="index.html">NusaData</a><span class="tag">Angka Indonesia, provinsi demi provinsi</span></div>
-  <nav class="nav">
-    <a href="index.html">Beranda</a>
-    <a href="atlas.html">Atlas 38 Provinsi</a>
-    <a href="bandingkan.html">Bandingkan</a>
-    <a href="ekonomi.html">Ekonomi</a>
-    <a class="active" href="sumber.html">Sumber</a>
-  </nav>
-</header>
+<header class="site"><div class="wrap">
+<div class="brand"><h1><a href="index.html">NusaData</a></h1><p class="tagline">Statistik Indonesia, 2019–2024, dari sumber primer</p></div>
+<nav class="main">
+<a href="index.html">Beranda</a>
+<a href="penduduk.html">Penduduk</a>
+<a href="ekonomi.html">Ekonomi</a>
+<a href="harga.html">Harga</a>
+<a href="kerja.html">Kerja</a>
+<a href="dagang.html">Dagang</a>
+<a href="pendidikan.html">Pendidikan</a>
+<a href="kesehatan.html">Kesehatan</a>
+<a href="energi.html">Energi</a>
+<a href="atlas.html">Atlas</a>
+<a href="apbn.html">APBN</a>
+<a href="bandingkan.html">Bandingkan</a>
+<a href="sumber.html" aria-current="page">Sumber</a>
+</nav>
+</div></header>
 <main class="wrap">
-  <p class="eyebrow">Transparansi metodologi</p>
-  <h1>Sumber dan Kejujuran</h1>
-  <p class="lead">Setiap angka di situs ini berasal dari satu rilis yang bisa dicek. Tidak ada angka yang kami karang, dan yang belum kami ketahui kami tulis di bawah, bukan kami sembunyikan.</p>
+<h2>Sumber dan pencari angka</h2>
+<p class="lead">Setiap angka di situs ini bisa dilacak ke sumbernya. Ketik di bawah untuk mencari angka: tiap hasil menampilkan nilai, periode, dan sumbernya.</p>
+<div class="controls">
+<input id="finder-search" type="search" placeholder="Cari angka, misal: kemiskinan, PDB, listrik..." aria-label="Cari angka">
+<button id="finder-csv" type="button">Unduh CSV</button>
+<span id="finder-count"></span>
+</div>
+<div class="tablewrap">
+<table id="finder-table">
+<thead><tr><th>Angka</th><th>Nilai</th><th>Periode</th><th>Sumber</th></tr></thead>
+<tbody id="finder-body"></tbody>
+</table>
+</div>
+<section class="note">
+<p><strong>Catatan metode.</strong> Angka provinsi memakai proyeksi penduduk pertengahan tahun, sedangkan angka nasional memakai Susenas Maret. Perbedaan kecil antar keduanya wajar dan dijelaskan di sini.</p>
+<small>Rekonsiliasi: jumlah penduduk 38 provinsi 281.603,9 ribu jiwa, sedangkan total BPS 281.603,8 ribu jiwa — selisih 0,1 ribu jiwa berasal dari pembulatan tiap provinsi ke satu desimal. Rata-rata kemiskinan provinsi tertimbang penduduk 8,96%, sedangkan angka nasional Maret 2024 9,03% — keduanya dihitung dari dasar yang berbeda (proyeksi pertengahan tahun melawan Susenas Maret).</small>
+</section>
+<h2>Daftar sumber</h2>
+<ul>
+<li><strong>BPS</strong> — Berita Resmi Statistik; Survei Sosial Ekonomi Nasional (Susenas); Survei Angkatan Kerja Nasional (Sakernas); Indeks Harga Konsumen; Indeks Pembangunan Manusia; BRS No. 50/07/Th. XXVII, 1 Juli 2024; proyeksi penduduk pertengahan tahun; SUPAS 2025.</li>
+<li><strong>Bank Dunia</strong> — World Development Indicators (PDB nominal, PDB per kapita, umur harapan hidup, kematian bayi dan balita, penduduk perkotaan).</li>
+<li><strong>Kementerian Keuangan</strong> — Realisasi APBN (pendapatan, belanja, defisit); Buku APBN dan Statistik Utang (utang pemerintah).</li>
+<li><strong>Bank Indonesia</strong> — Suku bunga acuan (BI Rate).</li>
+<li><strong>Kementerian ESDM</strong> — Rasio elektrifikasi; bauran energi baru terbarukan.</li>
+<li><strong>PLN</strong> — Konsumsi listrik per kapita.</li>
+<li><strong>WTO</strong> — Statistik perdagangan barang (bersama BPS).</li>
+</ul>
 
-  <h2>Dari mana setiap angka berasal</h2>
-  <ul class="srclist">
-    <li><b>38 provinsi (penduduk, kemiskinan, jumlah miskin, garis kemiskinan):</b> BPS, Berita Resmi Statistik No. 50/07/Th. XXVII, 1 Juli 2024, Tabel 7, 8, dan 9. Populasi memakai proyeksi BPS pertengahan tahun 2024.</li>
-    <li><b>Kemiskinan per pulau dan kota-desa:</b> BPS BRS No. 50/07/2024, Tabel 2. Kota 7,09 persen, desa 11,79 persen.</li>
-    <li><b>Deret kemiskinan nasional 2019–2024:</b> BPS, Survei Sosial Ekonomi Nasional, pengukuran Maret setiap tahun (9,41; 9,78; 10,14; 9,54; 9,36; 9,03 persen). Memakai Maret saja agar tahun ke tahun sebanding.</li>
-    <li><b>PDB, PDB per kapita:</b> Bank Dunia, World Development Indicators.</li>
-    <li><b>Pertumbuhan, inflasi, pengangguran:</b> BPS, Berita Resmi Statistik dan Sakernas.</li>
-    <li><b>APBN (pendapatan, belanja, defisit, utang):</b> Kementerian Keuangan, realisasi APBN dan Statistik Utang.</li>
-    <li><b>Suku bunga acuan:</b> Bank Indonesia.</li>
-  </ul>
-
-  <div class="honest">
-    <h3>Yang belum kami ketahui</h3>
-    <p id="deviation">—</p>
-    <p id="sums">—</p>
-    <p><b>Enam daerah otonom baru Papua tidak punya angka Maret 2023.</b> Papua Barat, Papua Barat Daya, Papua, Papua Selatan, Papua Tengah, dan Papua Pegunungan baru dimekarkan, jadi BPS belum merilis deret lamanya. Di Atlas, kolom perubahannya kami tulis "tidak ada 2023", bukan nol.</p>
-    <p><b>BPS juga merilis angka September 2024 sebesar 8,57 persen.</b> Situs ini memakai deret Maret agar tahun ke tahun sebanding; angka September tidak dicampur ke dalam deret yang sama.</p>
-    <p><b>Angka 2025 bersifat sementara dan tidak ditampilkan.</b> Proyeksi penduduk 2025 sebesar 284,44 juta (SUPAS 2025) kami sebutkan di sini saja, bukan di halaman utama, karena belum final.</p>
-  </div>
-
-  <footer>Kembali ke <a href="index.html">Beranda</a>, <a href="atlas.html">Atlas</a>, atau <a href="bandingkan.html">Bandingkan</a>.</footer>
 </main>
-<script type="module">
-import { initSources } from "./js/app.js";
-initSources();
-</script>
+<footer class="site"><div class="wrap">
+<p>NusaData: statistik Indonesia 2019–2024 dari sumber primer (BPS, Bank Dunia, Kementerian Keuangan, Bank Indonesia, Kementerian ESDM, PLN). Angka ditampilkan apa adanya dari sumbernya; tahun dan sumber tercantum di tiap grafik dan tabel.</p>
+</div></footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

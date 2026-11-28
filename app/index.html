@@ -1,89 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NusaData — Dua Indonesia</title>
-<link rel="icon" href="data:,">
+<title>NusaData — Statistik Indonesia 2019–2024</title>
+<meta name="description" content="Statistik Indonesia 2019–2024 dari sumber primer: penduduk, PDB, harga, kerja, dagang, pendidikan, kesehatan, energi, dan atlas 38 provinsi.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><a class="name" href="index.html">NusaData</a><span class="tag">Angka Indonesia, provinsi demi provinsi</span></div>
-  <nav class="nav">
-    <a class="active" href="index.html">Beranda</a>
-    <a href="atlas.html">Atlas 38 Provinsi</a>
-    <a href="bandingkan.html">Bandingkan</a>
-    <a href="ekonomi.html">Ekonomi</a>
-    <a href="sumber.html">Sumber</a>
-  </nav>
-</header>
+<header class="site"><div class="wrap">
+<div class="brand"><h1><a href="index.html">NusaData</a></h1><p class="tagline">Statistik Indonesia, 2019–2024, dari sumber primer</p></div>
+<nav class="main">
+<a href="index.html" aria-current="page">Beranda</a>
+<a href="penduduk.html">Penduduk</a>
+<a href="ekonomi.html">Ekonomi</a>
+<a href="harga.html">Harga</a>
+<a href="kerja.html">Kerja</a>
+<a href="dagang.html">Dagang</a>
+<a href="pendidikan.html">Pendidikan</a>
+<a href="kesehatan.html">Kesehatan</a>
+<a href="energi.html">Energi</a>
+<a href="atlas.html">Atlas</a>
+<a href="apbn.html">APBN</a>
+<a href="bandingkan.html">Bandingkan</a>
+<a href="sumber.html">Sumber</a>
+</nav>
+</div></header>
 <main class="wrap">
-  <p class="eyebrow">Statistik Nasional Indonesia 2019–2024</p>
-  <h1>Dua Indonesia</h1>
-  <p class="lead">Satu negara, dua kenyataan. Jawa Barat menampung 50,3 juta jiwa, Papua Selatan 0,54 juta. Papua Pegunungan miskin 32,97 persen, Bali 4,00 persen. Semua angka di halaman ini dihitung dari data yang sama, dan setiap angka bisa dilacak sampai ke tabel BPS-nya.</p>
+<p class="kicker">Statistik nasional · Indonesia</p>
+<h2>Indonesia dalam angka, 2019–2024</h2>
+<p class="lead">Satu tempat untuk angka-angka Indonesia: penduduk, ekonomi, harga, pekerjaan, perdagangan, pendidikan, kesehatan, energi, APBN, dan peta kemiskinan 38 provinsi. Setiap angka mencantumkan sumber dan tahunnya.</p>
 
-  <div class="stats six">
-    <div class="stat"><div class="v" id="st-pop">—</div><div class="l">Penduduk 2024</div><div class="s">BPS, proyeksi pertengahan tahun</div></div>
-    <div class="stat warm"><div class="v" id="st-pov">—</div><div class="l">Penduduk miskin, Maret 2024</div><div class="s">BPS Susenas, turun dari 9,36% (2023)</div></div>
-    <div class="stat"><div class="v" id="st-poor">—</div><div class="l">Jumlah penduduk miskin</div><div class="s">BPS BRS No. 50/07/2024</div></div>
-    <div class="stat"><div class="v" id="st-gdp">—</div><div class="l">PDB nominal 2024</div><div class="s">Bank Dunia WDI</div></div>
-    <div class="stat gold"><div class="v" id="st-growth">—</div><div class="l">Pertumbuhan PDB 2024</div><div class="s">BPS, pulih dari minus 2,07% (2020)</div></div>
-    <div class="stat"><div class="v" id="st-infl">—</div><div class="l">Inflasi Desember 2024</div><div class="s">BPS IHK, terendah dalam sejarah pencatatan</div></div>
-  </div>
+<section class="tiles" aria-label="Angka utama">
+<div class="tile"><div class="num"><span data-stat="population" data-decimals="1">281,6</span> juta</div><div class="lbl">Jumlah penduduk, 2024 (BPS)</div><div class="spark" data-spark="population"></div><div class="delta" data-delta="population" data-decimals="1"></div></div>
+<div class="tile"><div class="num"><span data-stat="poverty" data-decimals="2">9,03</span>%</div><div class="lbl">Penduduk miskin, Maret 2024 (BPS)</div><div class="spark" data-spark="poverty"></div><div class="delta" data-delta="poverty" data-decimals="2"></div></div>
+<div class="tile"><div class="num"><span data-stat="gdp" data-decimals="0">1.396</span></div><div class="lbl">PDB nominal (miliar US$), 2024 (Bank Dunia)</div><div class="spark" data-spark="gdp"></div><div class="delta" data-delta="gdp" data-decimals="0"></div></div>
+<div class="tile"><div class="num"><span data-stat="growth" data-decimals="2">5,03</span>%</div><div class="lbl">Pertumbuhan PDB, 2024 (BPS)</div><div class="spark" data-spark="growth"></div><div class="delta" data-delta="growth" data-decimals="2"></div></div>
+<div class="tile"><div class="num"><span data-stat="inflation" data-decimals="2">1,57</span>%</div><div class="lbl">Inflasi Desember 2024 (BPS)</div><div class="spark" data-spark="inflation"></div><div class="delta" data-delta="inflation" data-decimals="2"></div></div>
+<div class="tile"><div class="num"><span data-stat="unemployment" data-decimals="2">4,91</span>%</div><div class="lbl">Pengangguran terbuka, Agustus 2024 (BPS)</div><div class="spark" data-spark="unemployment"></div><div class="delta" data-delta="unemployment" data-decimals="2"></div></div>
+<div class="tile"><div class="num"><span data-stat="hdi" data-decimals="2">75,02</span></div><div class="lbl">Indeks Pembangunan Manusia, 2024 (BPS)</div><div class="spark" data-spark="hdi"></div><div class="delta" data-delta="hdi" data-decimals="2"></div></div>
+<div class="tile"><div class="num"><span data-stat="tradeBalance" data-decimals="1">31,0</span></div><div class="lbl">Surplus perdagangan barang (miliar US$), 2024 (BPS)</div><div class="spark" data-spark="tradeBalance"></div><div class="delta" data-delta="tradeBalance" data-decimals="1"></div></div>
+</section>
 
-  <h2>Empat kesenjangan, satu hitungan</h2>
-  <div class="story">
-    <div class="panel">
-      <div class="big"><span id="ratio-pop">—</span></div>
-      <p><b>Jawa Barat</b> berpenduduk <span id="jabar-pop">—</span>, <b>Papua Selatan</b> <span id="psel-pop">—</span>. Provinsi terbesar dan terkecil Indonesia terpaut hampir seratus kali lipat, dan keduanya memakai layanan negara yang sama.</p>
-    </div>
-    <div class="panel">
-      <div class="big"><span id="ratio-pov">—</span></div>
-      <p>Tingkat kemiskinan <b>Papua Pegunungan</b> <span id="pgun-pov">—</span> berbanding <b>Bali</b> <span id="bali-pov">—</span>. Satu dari tiga orang di pegunungan Papua hidup di bawah garis kemiskinan; di Bali satu dari dua puluh lima.</p>
-    </div>
-    <div class="panel">
-      <div class="big"><span id="urban-pov">—</span> <span class="u">kota</span> · <span id="rural-pov">—</span> <span class="u">desa</span></div>
-      <p>Kemiskinan di desa masih jauh lebih tinggi daripada di kota. Selisihnya 4,70 poin, dan desa menampung sebagian besar penduduk miskin Indonesia.</p>
-    </div>
-    <div class="panel">
-      <div class="big"><span id="ratio-island">—</span></div>
-      <p><b>Maluku-Papua</b> miskin <span id="mp-pov">—</span>, <b>Kalimantan</b> <span id="kal-pov">—</span>. Pulau dengan kemiskinan terendah dan tertinggi terpaut lebih dari tiga setengah kali lipat.</p>
-    </div>
-  </div>
+<section class="charts-2col" aria-label="Grafik utama">
+<div class="chart-box">
+<h3>Pertumbuhan PDB, 2019–2024</h3>
+<div class="chart" data-chart="bar:growth"></div>
+<p class="src">Persen per tahun. 2024: 5,03% — tahun kelima di sekitar 5% kecuali kontraksi pandemi 2020. Sumber: BPS, Berita Resmi Statistik.</p>
+</div>
+<div class="chart-box">
+<h3>Penduduk miskin, Maret 2019–2024</h3>
+<div class="chart" data-chart="line:poverty"></div>
+<p class="src">Persen penduduk. Turun ke 9,03% pada Maret 2024, terendah sejak 2019. Sumber: BPS, Survei Sosial Ekonomi Nasional.</p>
+</div>
+</section>
 
-  <div class="panel">
-    <h3>Jawa menampung mayoritas, tapi bukan mayoritas kemiskinan</h3>
-    <p>Jawa menampung <b><span id="jawa-pop-share">—</span></b> penduduk Indonesia, tapi hanya <b><span id="jawa-poor-share">—</span></b> penduduk miskinnya. Kemiskinan Indonesia bukan cerita Jawa saja: 47,5 persen penduduk miskin tinggal di luar Jawa, di provinsi yang penduduknya jauh lebih sedikit.</p>
-    <p>Dari Maret 2023 ke Maret 2024, kemiskinan turun di <b><span id="down-count">—</span></b> provinsi yang punya data kedua tahun. Hanya <b><span id="up-count">—</span></b> provinsi yang naik. Penurunan terbesar: <b><span id="best-drop">—</span></b>.</p>
-  </div>
+<section class="strip" aria-label="Sekilas">
+<span><strong>Tertinggi:</strong> Papua Pegunungan 32,97%</span>
+<span><strong>Terendah:</strong> Bali 4,00%</span>
+<span><strong>Terpadat:</strong> Jawa Barat 50,4 juta jiwa</span>
+<span><strong>Tersedikit:</strong> Kalimantan Utara 739,8 ribu jiwa</span>
+<span><strong>Pulau termiskin:</strong> Maluku-Papua 19,39%</span>
+<span><strong>Pulau terendah:</strong> Kalimantan 5,44%</span>
+</section>
 
-  <div class="cols2">
-    <div class="panel">
-      <h3>Kemiskinan nasional, Maret 2019–2024</h3>
-      <div class="chart" id="chart-poverty"></div>
-      <p class="src">BPS, Survei Sosial Ekonomi Nasional. Puncak 10,14% pada Maret 2021, lalu turun tiga tahun berturut-turut ke 9,03%.</p>
-    </div>
-    <div class="panel">
-      <h3>Kemiskinan per pulau, Maret 2024</h3>
-      <div class="chart" id="chart-islands"></div>
-      <p class="src">BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024, Tabel 2.</p>
-    </div>
-  </div>
+<section class="chart-box" aria-label="Provinsi tertinggi dan terendah">
+<h3>Provinsi tertinggi &amp; terendah, Maret 2024</h3>
+<div class="chart" data-chart="bar:extremes"></div>
+<p class="src">Lima provinsi dengan kemiskinan tertinggi (merah) dan lima terendah. Persen penduduk. Sumber: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024. <a href="atlas.html">Lihat Atlas 38 provinsi</a>.</p>
+</section>
 
-  <h2>Jelajahi angkanya</h2>
-  <div class="cards">
-    <a class="card" href="atlas.html"><div class="n">Atlas 38 Provinsi</div><div class="d">Cari, urutkan, dan bandingkan semua provinsi, satu per satu.</div><div class="f">Buka atlas</div></a>
-    <a class="card" href="bandingkan.html"><div class="n">Bandingkan</div><div class="d">Dua provinsi berdampingan, selisihnya dihitung.</div><div class="f">Bandingkan</div></a>
-    <a class="card" href="ekonomi.html"><div class="n">Ekonomi</div><div class="d">Lima tahun dalam angka: PDB, inflasi, APBN, utang.</div><div class="f">Lihat ekonomi</div></a>
-    <a class="card" href="sumber.html"><div class="n">Sumber</div><div class="d">Dari mana setiap angka berasal, dan apa yang belum kami ketahui.</div><div class="f">Periksa sumber</div></a>
-  </div>
+<section class="cards" aria-label="Semua seksi">
+<a class="card" href="penduduk.html"><h3>Penduduk</h3><div class="fig">281,6 juta</div><p>Jumlah penduduk 2024 dan sebarannya.</p></a>
+<a class="card" href="ekonomi.html"><h3>Ekonomi</h3><div class="fig">US$1.396 miliar</div><p>PDB, pertumbuhan, dan PDB per kapita.</p></a>
+<a class="card" href="harga.html"><h3>Harga</h3><div class="fig">1,57%</div><p>Inflasi Desember 2024, terendah sepanjang pencatatan.</p></a>
+<a class="card" href="kerja.html"><h3>Kerja</h3><div class="fig">4,91%</div><p>Pengangguran terbuka dan penduduk miskin.</p></a>
+<a class="card" href="dagang.html"><h3>Dagang</h3><div class="fig">US$31,0 miliar</div><p>Surplus perdagangan barang 2024.</p></a>
+<a class="card" href="pendidikan.html"><h3>Pendidikan</h3><div class="fig">8,85 tahun</div><p>Rata-rata lama sekolah 2024.</p></a>
+<a class="card" href="kesehatan.html"><h3>Kesehatan</h3><div class="fig">71,29 tahun</div><p>Umur harapan hidup 2024.</p></a>
+<a class="card" href="energi.html"><h3>Energi</h3><div class="fig">99,83%</div><p>Rasio elektrifikasi 2024.</p></a>
+<a class="card" href="atlas.html"><h3>Atlas</h3><div class="fig">38 provinsi</div><p>Kemiskinan tiap provinsi, Maret 2024.</p></a>
+<a class="card" href="apbn.html"><h3>APBN</h3><div class="fig">2,29% PDB</div><p>Defisit APBN 2024.</p></a>
+<a class="card" href="bandingkan.html"><h3>Bandingkan</h3><div class="fig">2 provinsi</div><p>Bandingkan dua provinsi berdampingan.</p></a>
+<a class="card" href="sumber.html"><h3>Sumber</h3><div class="fig">6 lembaga</div><p>Sumber data dan catatan metode.</p></a>
+</section>
 
-  <footer>Semua angka dari BPS, Bank Dunia, Kemenkeu, dan Bank Indonesia. Rincian dan panel kejujuran ada di <a href="sumber.html">Sumber</a>. Angka 2025 bersifat sementara dan tidak ditampilkan.</footer>
+<section class="story" aria-label="Dua Indonesia">
+<h2>Dua Indonesia</h2>
+<p>Angka nasional menyembunyikan jarak yang lebar antar daerah. Di satu sisi ada provinsi dengan kemiskinan 4,00%, di sisi lain ada yang 32,97%. Situs ini menampilkan keduanya: angka nasional di atas, dan peta 38 provinsi di bawah, supaya jarak itu terlihat.</p>
+<div class="gaps">
+<div class="gap"><div class="big">32,97% lawan 4,00%</div><p>Papua Pegunungan adalah provinsi termiskin (Maret 2024), Bali yang paling rendah.</p></div>
+<div class="gap"><div class="big">19,39% lawan 5,44%</div><p>Maluku-Papua adalah pulau termiskin, Kalimantan yang paling rendah.</p></div>
+<div class="gap"><div class="big">11,79% lawan 7,09%</div><p>Kemiskinan perdesaan jauh di atas perkotaan (Maret 2024).</p></div>
+<div class="gap"><div class="big">50,4 juta lawan 10,7 juta</div><p>Jawa Barat, provinsi terpadat, punya 7,46% penduduk miskin; DKI Jakarta 10,7 juta jiwa dengan 4,30%.</p></div>
+</div>
+<p>Empat kesenjangan ini adalah alasan Atlas 38 provinsi ada di situs ini: <a href="atlas.html">lihat Atlas</a>, atau <a href="bandingkan.html">bandingkan dua provinsi</a> mana saja.</p>
+</section>
+
+<section class="note">
+<p><strong>Catatan metode.</strong> Angka provinsi memakai proyeksi penduduk pertengahan tahun, sedangkan angka nasional memakai Susenas Maret. Perbedaan kecil antar keduanya wajar dan dijelaskan di halaman <a href="sumber.html">Sumber</a>.</p>
+</section>
 </main>
-<script type="module">
-import { initIndex } from "./js/app.js";
-initIndex();
-</script>
+<footer class="site"><div class="wrap">
+<p>NusaData: statistik Indonesia 2019–2024 dari sumber primer (BPS, Bank Dunia, Kementerian Keuangan, Bank Indonesia, Kementerian ESDM, PLN). Angka ditampilkan apa adanya dari sumbernya; tahun dan sumber tercantum di tiap grafik dan tabel.</p>
+</div></footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

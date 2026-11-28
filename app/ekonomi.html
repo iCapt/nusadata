@@ -1,55 +1,65 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NusaData — Ekonomi 2019–2024</title>
-<link rel="icon" href="data:,">
+<title>Ekonomi — NusaData</title>
+<meta name="description" content="PDB, pertumbuhan ekonomi, dan PDB per kapita Indonesia 2019–2024.">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="brand"><a class="name" href="index.html">NusaData</a><span class="tag">Angka Indonesia, provinsi demi provinsi</span></div>
-  <nav class="nav">
-    <a href="index.html">Beranda</a>
-    <a href="atlas.html">Atlas 38 Provinsi</a>
-    <a href="bandingkan.html">Bandingkan</a>
-    <a class="active" href="ekonomi.html">Ekonomi</a>
-    <a href="sumber.html">Sumber</a>
-  </nav>
-</header>
+<header class="site"><div class="wrap">
+<div class="brand"><h1><a href="index.html">NusaData</a></h1><p class="tagline">Statistik Indonesia, 2019–2024, dari sumber primer</p></div>
+<nav class="main">
+<a href="index.html">Beranda</a>
+<a href="penduduk.html">Penduduk</a>
+<a href="ekonomi.html" aria-current="page">Ekonomi</a>
+<a href="harga.html">Harga</a>
+<a href="kerja.html">Kerja</a>
+<a href="dagang.html">Dagang</a>
+<a href="pendidikan.html">Pendidikan</a>
+<a href="kesehatan.html">Kesehatan</a>
+<a href="energi.html">Energi</a>
+<a href="atlas.html">Atlas</a>
+<a href="apbn.html">APBN</a>
+<a href="bandingkan.html">Bandingkan</a>
+<a href="sumber.html">Sumber</a>
+</nav>
+</div></header>
 <main class="wrap">
-  <p class="eyebrow">BPS, Bank Dunia, Kemenkeu</p>
-  <h1>Lima Tahun dalam Angka</h1>
-  <p class="lead">2019 sampai 2024: sebelum pandemi, guncangan 2020, dan pemulihan. PDB naik dari US$1.119 miliar ke US$1.396 miliar, tapi jalannya tidak lurus.</p>
+<h2>Ekonomi</h2>
+<p class="lead">PDB nominal Indonesia mencapai US$1.396 miliar pada 2024, dengan pertumbuhan 5,03%. Ekonomi sempat menyusut 2,07% pada 2020, lalu pulih di atas 5% pada 2022 dan bertahan di kisaran itu.</p>
+<section class="charts-2col">
+<div class="chart-box">
+<h3>Pertumbuhan PDB, 2019–2024</h3>
+<div class="chart" data-chart="bar:growth"></div>
+<p class="src">Persen per tahun. Sumber: BPS, Berita Resmi Statistik.</p>
+</div>
+<div class="chart-box">
+<h3>PDB nominal, 2019–2024</h3>
+<div class="chart" data-chart="line:gdp"></div>
+<p class="src">Miliar US$. Sumber: Bank Dunia, World Development Indicators.</p>
+</div>
+</section>
+<h3>Deret tahunan</h3>
+<table data-series="growth" data-decimals="2"></table>
+<p class="src">Pertumbuhan PDB, persen per tahun. Sumber: BPS, Berita Resmi Statistik.</p>
+<table data-series="gdpPerCapita" data-decimals="0"></table>
+<p class="src">PDB per kapita, US$. Sumber: Bank Dunia, World Development Indicators.</p>
 
-  <div class="panel">
-    <h3>Pertumbuhan PDB: guncangan 2020 dan pemulihan</h3>
-    <div class="chart" id="chart-growth"></div>
-    <p class="src">BPS, Berita Resmi Statistik. Ekonomi menyusut 2,07 persen pada 2020, lalu tumbuh 3,70 persen (2021), 5,31 persen (2022), 5,05 persen (2023), dan 5,03 persen (2024).</p>
-  </div>
-
-  <div class="tablewrap">
-    <table class="data">
-      <thead><tr><th>Indikator</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>Satuan</th></tr></thead>
-      <tbody id="econ-body"></tbody>
-    </table>
-  </div>
-
-  <div class="note">
-    <b>Guncangan 2020 dalam satu angka.</b> Defisit APBN melonjak ke 6,14 persen PDB (dari 2,20 persen pada 2019) karena belanja naik ke Rp2.595,5 triliun sementara pendapatan jatuh ke Rp1.647,8 triliun. Rasio utang naik dari 30,2 persen ke 39,4 persen PDB dalam setahun, dan baru turun ke 38,7 persen pada 2023 sebelum naik lagi ke 39,9 persen pada 2024. Semua angka dari realisasi APBN Kemenkeu.
-  </div>
-
-  <div class="panel">
-    <h3>Yang membaik, yang belum</h3>
-    <p>Pengangguran Agustus 2024 sebesar 4,91 persen adalah yang terendah dalam enam tahun, turun dari puncak 7,07 persen pada 2020. Inflasi Desember 2024 sebesar 1,57 persen adalah yang terendah dalam sejarah pencatatan. Kemiskinan Maret 2024 sebesar 9,03 persen sudah di bawah level sebelum pandemi (9,41 persen pada 2019). Yang belum pulih sepenuhnya: pendapatan negara 2024 sebesar Rp2.842,5 triliun masih di bawah belanja Rp3.350,3 triliun, sehingga defisit 2,29 persen PDB tetap harus ditutup dengan utang.</p>
-  </div>
-
-  <footer>Sumber lengkap dan batas data ada di <a href="sumber.html">Sumber</a>.</footer>
+<div class="facts">
+<h3>Fakta utama</h3>
+<ul>
+<li>PDB 2024: Rp22.139 triliun (BPS).</li>
+<li>PDB per kapita naik dari US$4.196 (2019) menjadi US$4.942 (2024).</li>
+<li>Suku bunga acuan Bank Indonesia akhir 2024: 6,0%.</li>
+</ul>
+<p class="src">Sumber: BPS; Bank Dunia, World Development Indicators; Bank Indonesia.</p>
+</div>
 </main>
-<script type="module">
-import { initEconomy } from "./js/app.js";
-initEconomy();
-</script>
+<footer class="site"><div class="wrap">
+<p>NusaData: statistik Indonesia 2019–2024 dari sumber primer (BPS, Bank Dunia, Kementerian Keuangan, Bank Indonesia, Kementerian ESDM, PLN). Angka ditampilkan apa adanya dari sumbernya; tahun dan sumber tercantum di tiap grafik dan tabel.</p>
+</div></footer>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

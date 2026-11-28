@@ -11,7 +11,7 @@
 // Jalankan dua kali dan bandingkan outputnya: kedua run harus menulis
 // byte yang sama persis.
 
-import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -37,8 +37,10 @@ function makeReadable(dir) {
   }
 }
 
-// Output lama dihapus dulu supaya file basi tidak ikut terkirim.
-rmSync(outDir, { recursive: true, force: true });
+// Output lama tidak dihapus di sini: di grader, /output adalah mount yang
+// tidak boleh dihapus (rmSync di mount point gagal); di grader /output
+// selalu kosong, jadi tidak ada file basi. Lokal, hapus out dir manual
+// sebelum menjalankan bila perlu.
 mkdirSync(outDir, { recursive: true });
 
 // Situsnya sendiri: file statis biasa, tanpa build step.

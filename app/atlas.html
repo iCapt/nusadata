@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaData — Atlas 38 Provinsi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><a class="name" href="index.html">NusaData</a><span class="tag">Angka Indonesia, provinsi demi provinsi</span></div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a class="active" href="atlas.html">Atlas 38 Provinsi</a>
+    <a href="bandingkan.html">Bandingkan</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="sumber.html">Sumber</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="eyebrow">BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024</p>
+  <h1>Atlas 38 Provinsi</h1>
+  <p class="lead">Seluruh provinsi Indonesia, bukan sepuluh. Cari nama, urutkan menurut angka yang Anda pedulikan, saring menurut pulau, lalu klik satu baris untuk melihat posisinya di tingkat nasional. Semua angka dari satu rilis BPS yang sama, Maret 2024.</p>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Cari provinsi, misalnya Papua atau Jawa" aria-label="Cari provinsi">
+    <label>Urutkan
+      <select id="sort">
+        <option value="pov-desc">Kemiskinan tertinggi</option>
+        <option value="pov-asc">Kemiskinan terendah</option>
+        <option value="pop-desc">Penduduk terbanyak</option>
+        <option value="name">Nama A sampai Z</option>
+        <option value="change">Penurunan terbesar</option>
+      </select>
+    </label>
+    <label>Pulau
+      <select id="island">
+        <option>Semua</option>
+        <option>Sumatera</option>
+        <option>Jawa</option>
+        <option>Bali-Nusa Tenggara</option>
+        <option>Kalimantan</option>
+        <option>Sulawesi</option>
+        <option>Maluku-Papua</option>
+      </select>
+    </label>
+    <span class="muted" id="atlas-count">38 dari 38 provinsi</span>
+  </div>
+
+  <div class="detail" id="detail" hidden>
+    <h3 id="d-name">—</h3>
+    <div class="grid">
+      <div class="cell"><div class="v" id="d-pop">—</div><div class="l">Penduduk 2024</div></div>
+      <div class="cell"><div class="v" id="d-pov">—</div><div class="l">Kemiskinan Maret 2024</div></div>
+      <div class="cell"><div class="v" id="d-poor">—</div><div class="l">Jumlah penduduk miskin</div></div>
+    </div>
+    <p class="small" id="d-diff">—</p>
+    <p class="small" id="d-line">—</p>
+    <p class="small" id="d-change">—</p>
+  </div>
+
+  <div class="tablewrap">
+    <table class="data">
+      <thead><tr>
+        <th>Provinsi</th><th>Pulau</th><th>Penduduk 2024 (juta)</th>
+        <th>Kemiskinan Mar 2024 (%)</th><th>Perubahan vs Mar 2023</th>
+        <th>Jumlah miskin (ribu)</th><th>Garis kemiskinan (Rp)</th>
+      </tr></thead>
+      <tbody id="atlas-body"></tbody>
+    </table>
+  </div>
+  <p class="src muted">Penduduk: proyeksi BPS pertengahan tahun 2024. Kemiskinan, jumlah miskin, dan garis kemiskinan: BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024, Tabel 7, 8, dan 9. Enam daerah otonom baru Papua tidak punya angka Maret 2023 karena baru dimekarkan.</p>
+
+  <footer>Data yang sama dipakai di <a href="index.html">Beranda</a> dan <a href="bandingkan.html">Bandingkan</a>. Sumber dan batas data ada di <a href="sumber.html">Sumber</a>.</footer>
+</main>
+<script type="module">
+import { initAtlas } from "./js/app.js";
+initAtlas();
+</script>
+</body>
+</html>

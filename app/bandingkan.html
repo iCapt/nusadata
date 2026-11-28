@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaData — Bandingkan Provinsi</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><a class="name" href="index.html">NusaData</a><span class="tag">Angka Indonesia, provinsi demi provinsi</span></div>
+  <nav class="nav">
+    <a href="index.html">Beranda</a>
+    <a href="atlas.html">Atlas 38 Provinsi</a>
+    <a class="active" href="bandingkan.html">Bandingkan</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="sumber.html">Sumber</a>
+  </nav>
+</header>
+<main class="wrap">
+  <p class="eyebrow">BPS BRS No. 50/07/Th. XXVII, 1 Juli 2024</p>
+  <h1>Bandingkan</h1>
+  <p class="lead">Pilih dua provinsi mana pun, atau satu provinsi melawan angka nasional. Selisihnya dihitung dari data, bukan diketik.</p>
+
+  <div class="pick">
+    <label>Provinsi pertama <select id="pick-a"></select></label>
+    <label>Provinsi kedua <select id="pick-b"></select></label>
+  </div>
+
+  <div class="vs">
+    <div class="panel" id="ca">
+      <h3 class="c-name">—</h3>
+      <p class="c-pop">—</p>
+      <p><b class="c-pov">—</b> penduduk miskin</p>
+      <div class="bar bar-pov"><i style="width:0%"></i></div>
+      <p class="c-poor">—</p>
+      <div class="bar bar-pop"><i style="width:0%"></i></div>
+      <p class="small c-line">—</p>
+    </div>
+    <div class="mid">vs</div>
+    <div class="panel" id="cb">
+      <h3 class="c-name">—</h3>
+      <p class="c-pop">—</p>
+      <p><b class="c-pov">—</b> penduduk miskin</p>
+      <div class="bar bar-pov warm"><i style="width:0%"></i></div>
+      <p class="c-poor">—</p>
+      <div class="bar bar-pop warm"><i style="width:0%"></i></div>
+      <p class="small c-line">—</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Yang membedakan keduanya</h3>
+    <p id="diff">—</p>
+    <p class="src">Batang kemiskinan berskala 0 sampai 35 persen; batang penduduk berskala sampai Jawa Barat, provinsi terpadat. Angka nasional: 281,6 juta jiwa, kemiskinan 9,03 persen, 25,22 juta penduduk miskin, garis Rp582.932.</p>
+  </div>
+
+  <footer>Data yang sama dipakai di <a href="atlas.html">Atlas</a>. Sumber dan batas data ada di <a href="sumber.html">Sumber</a>.</footer>
+</main>
+<script type="module">
+import { initCompare } from "./js/app.js";
+initCompare();
+</script>
+</body>
+</html>

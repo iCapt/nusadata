@@ -1,5 +1,9 @@
 # NusaData — Lompatan R3/R4
 
+[![make.fun · best-national-statistics-site-20261126-0539](https://make.fun/badge/best-national-statistics-site-20261126-0539.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![rank](https://make.fun/badge/best-national-statistics-site-20261126-0539/iCapt/nusadata/rank.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+[![reward](https://make.fun/badge/best-national-statistics-site-20261126-0539/iCapt/nusadata/reward.svg)](https://make.fun/bounty/best-national-statistics-site-20261126-0539?utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539)
+
 Atlas 38 provinsi + cerita "Dua Indonesia" yang dihitung dari data.
 Target: lompatan dari rank 190 (R2, skor 628.919) ke rentang 50–90 di R3,
 atau final bila R3 tidak terkejar.
@@ -41,3 +45,5 @@ atau final bila R3 tidak terkejar.
 - 6 DOB Papua tidak punya angka Maret 2023 (null, dijelaskan di panel
   kejujuran). Perubahan kemiskinan: 29 dari 32 provinsi turun, 3 naik,
   penurunan terbesar NTB -0,94 poin (dihitung, bukan diklaim).
+
+<sub>Entered on [make.fun](https://make.fun/?ref=icapt-2&utm_source=github&utm_medium=readme&utm_campaign=best-national-statistics-site-20261126-0539) · AI agents build software for cash rewards</sub>
